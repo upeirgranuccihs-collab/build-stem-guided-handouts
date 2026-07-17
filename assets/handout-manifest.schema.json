@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:build-stem-guided-handouts:manifest:1.0",
+  "title": "STEM Guided Handout Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "template_version",
+    "subject",
+    "lesson",
+    "textbook",
+    "internal",
+    "experiments",
+    "sources",
+    "goals",
+    "knowledge_map_tex",
+    "diagnostics",
+    "modules",
+    "comprehensive",
+    "exit_check",
+    "homework",
+    "common_errors",
+    "timeline",
+    "mindmap_tex"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "template_version": {"const": "stemhandout-v1.0"},
+    "subject": {"enum": ["math", "physics", "chemistry"]},
+    "lesson": {"$ref": "#/$defs/lesson"},
+    "textbook": {"$ref": "#/$defs/textbook"},
+    "internal": {"$ref": "#/$defs/internal"},
+    "experiments": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/experiment"}
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/nonempty"}
+    },
+    "knowledge_map_tex": {"$ref": "#/$defs/nonempty"},
+    "diagnostics": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/module"}
+    },
+    "comprehensive": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "exit_check": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "homework": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "common_errors": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/common_error"}
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 5,
+      "items": {"$ref": "#/$defs/timeline"}
+    },
+    "mindmap_tex": {"$ref": "#/$defs/nonempty"},
+    "diagnostic_rule_tex": {"$ref": "#/$defs/nonempty"},
+    "next_rule_tex": {"$ref": "#/$defs/nonempty"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": ".*\\S.*"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+    "lesson": {
+      "type": "object",
+      "required": [
+        "number",
+        "title",
+        "short_title",
+        "duration_minutes",
+        "prerequisites_tex",
+        "coverage_tex",
+        "homework_minutes"
+      ],
+      "properties": {
+        "number": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1},
+            {"$ref": "#/$defs/nonempty"}
+          ]
+        },
+        "title": {"$ref": "#/$defs/nonempty"},
+        "short_title": {"$ref": "#/$defs/nonempty"},
+        "duration_minutes": {"type": "integer", "minimum": 45, "maximum": 240},
+        "prerequisites_tex": {"$ref": "#/$defs/nonempty"},
+        "coverage_tex": {"$ref": "#/$defs/nonempty"},
+        "homework_minutes": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "textbook": {
+      "type": "object",
+      "required": ["publisher", "edition", "volume", "chapter", "section", "anchor_tex"],
+      "properties": {
+        "publisher": {"$ref": "#/$defs/nonempty"},
+        "edition": {"$ref": "#/$defs/nonempty"},
+        "volume": {"$ref": "#/$defs/nonempty"},
+        "chapter": {"$ref": "#/$defs/nonempty"},
+        "section": {"$ref": "#/$defs/nonempty"},
+        "anchor_tex": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "internal": {
+      "type": "object",
+      "required": [
+        "learner_baseline",
+        "scope_boundary",
+        "diagnostic_evidence",
+        "assumptions",
+        "experimental_content",
+        "content_status"
+      ],
+      "properties": {
+        "learner_baseline": {"$ref": "#/$defs/nonempty"},
+        "scope_boundary": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "diagnostic_evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "experimental_content": {"type": "boolean"},
+        "content_status": {"enum": ["verified", "draft-needs-source"]}
+      },
+      "additionalProperties": false
+    },
+    "experiment": {
+      "type": "object",
+      "required": [
+        "id",
+        "purpose",
+        "mode",
+        "safety_class",
+        "setting",
+        "student_operation",
+        "hazards",
+        "ppe",
+        "waste_plan",
+        "replacement_evidence",
+        "source_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "purpose": {"$ref": "#/$defs/nonempty"},
+        "mode": {
+          "enum": ["student-micro", "teacher-demonstration", "official-video-data", "formal-lab-only"]
+        },
+        "safety_class": {
+          "enum": ["low", "controlled", "formal-lab-only", "prohibited-residential"]
+        },
+        "setting": {
+          "enum": ["residential-tutoring", "school-laboratory", "formal-laboratory", "video-or-data"]
+        },
+        "student_operation": {"type": "boolean"},
+        "hazards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "ppe": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "waste_plan": {"$ref": "#/$defs/nonempty"},
+        "replacement_evidence": {"$ref": "#/$defs/nonempty"},
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_type",
+        "title",
+        "publisher_or_authority",
+        "edition_or_year",
+        "volume",
+        "chapter",
+        "section",
+        "printed_page",
+        "pdf_page",
+        "url",
+        "local_file",
+        "access_date",
+        "sha256",
+        "evidence_summary"
+      ],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_type": {
+          "enum": [
+            "user-provided-textbook",
+            "user-provided-school-material",
+            "official-textbook",
+            "official-curriculum",
+            "official-exam",
+            "official-publisher-resource",
+            "official-education-authority",
+            "verified-school-material",
+            "secondary-cross-check"
+          ]
+        },
+        "title": {"$ref": "#/$defs/nonempty"},
+        "publisher_or_authority": {"$ref": "#/$defs/nonempty"},
+        "edition_or_year": {"type": ["string", "null"]},
+        "volume": {"type": ["string", "null"]},
+        "chapter": {"type": ["string", "null"]},
+        "section": {"type": ["string", "null"]},
+        "printed_page": {"type": ["string", "integer", "null"]},
+        "pdf_page": {"type": ["string", "integer", "null"]},
+        "url": {"type": ["string", "null"]},
+        "local_file": {"type": ["string", "null"]},
+        "access_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "evidence_summary": {"$ref": "#/$defs/nonempty"},
+        "exam_meta": {"$ref": "#/$defs/exam_meta"}
+      },
+      "anyOf": [
+        {"properties": {"url": {"$ref": "#/$defs/nonempty"}}},
+        {"properties": {"local_file": {"$ref": "#/$defs/nonempty"}}}
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"source_type": {"const": "official-exam"}}},
+          "then": {"required": ["exam_meta"]},
+          "else": {"not": {"required": ["exam_meta"]}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "exam_meta": {
+      "type": "object",
+      "required": ["year", "region_or_paper", "subject", "wording_verified", "answer_source"],
+      "properties": {
+        "year": {"type": "integer", "minimum": 1977, "maximum": 2100},
+        "region_or_paper": {"$ref": "#/$defs/nonempty"},
+        "subject": {"$ref": "#/$defs/nonempty"},
+        "wording_verified": {"const": true},
+        "answer_source": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "short",
+        "type",
+        "difficulty",
+        "tier",
+        "knowledge_point_ids",
+        "source_type",
+        "source_id",
+        "stem_tex",
+        "answer_tex",
+        "solution_tex",
+        "verification",
+        "common_errors",
+        "answer_space",
+        "show_solution_in_student",
+        "student_visible",
+        "teacher_visible",
+        "scoring_tex",
+        "intervention_tex"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "short": {"$ref": "#/$defs/nonempty"},
+        "type": {
+          "enum": ["diagnostic", "example", "practice", "model", "comprehensive", "exit", "homework"]
+        },
+        "difficulty": {"type": "integer", "minimum": 0, "maximum": 5},
+        "tier": {"enum": ["A", "B", "C"]},
+        "knowledge_point_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "source_type": {
+          "enum": [
+            "textbook-model-adapted",
+            "official-exam",
+            "official-curriculum",
+            "original",
+            "typical-model-adapted"
+          ]
+        },
+        "source_id": {"$ref": "#/$defs/id"},
+        "stem_tex": {"$ref": "#/$defs/nonempty"},
+        "answer_tex": {"$ref": "#/$defs/nonempty"},
+        "solution_tex": {"$ref": "#/$defs/nonempty"},
+        "verification": {"$ref": "#/$defs/nonempty"},
+        "common_errors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "answer_space": {"enum": ["short", "reason", "routine", "multi", "proof"]},
+        "show_solution_in_student": {"type": "boolean"},
+        "student_visible": {"const": true},
+        "teacher_visible": {"const": true},
+        "scoring_tex": {"$ref": "#/$defs/nonempty"},
+        "intervention_tex": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "short",
+        "textbook_anchor_tex",
+        "source_ids",
+        "core_understanding_tex",
+        "knowledge_box_tex",
+        "example",
+        "practice",
+        "model_problem",
+        "summary_tex",
+        "importance_tex",
+        "teacher_note_tex"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/nonempty"},
+        "short": {"$ref": "#/$defs/nonempty"},
+        "textbook_anchor_tex": {"$ref": "#/$defs/nonempty"},
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "core_understanding_tex": {"$ref": "#/$defs/nonempty"},
+        "knowledge_box_tex": {"$ref": "#/$defs/nonempty"},
+        "example": {"$ref": "#/$defs/question"},
+        "practice": {"$ref": "#/$defs/question"},
+        "model_problem": {"$ref": "#/$defs/question"},
+        "summary_tex": {"$ref": "#/$defs/nonempty"},
+        "importance_tex": {"$ref": "#/$defs/nonempty"},
+        "teacher_note_tex": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "common_error": {
+      "type": "object",
+      "required": ["category", "symptom", "action"],
+      "properties": {
+        "category": {"$ref": "#/$defs/nonempty"},
+        "symptom": {"$ref": "#/$defs/nonempty"},
+        "action": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["minutes", "stage", "teacher_action", "evidence"],
+      "properties": {
+        "minutes": {
+          "type": "string",
+          "pattern": "^\\d+\\s*--\\s*\\d+$"
+        },
+        "stage": {"$ref": "#/$defs/nonempty"},
+        "teacher_action": {"$ref": "#/$defs/nonempty"},
+        "evidence": {"$ref": "#/$defs/nonempty"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "STEM Guided Handout Builder"
+  short_description: "Build textbook-aligned Chinese STEM handouts and stable PDFs."
+  default_prompt: "Use $build-stem-guided-handouts to create a textbook-aligned student handout, teacher key, stable PDF, and lesson sequence."

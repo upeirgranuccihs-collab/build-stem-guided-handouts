@@ -1,0 +1,160 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stemhandout}[2026/07/17 v1.0 Stable Chinese STEM handout style]
+
+\RequirePackage[a4paper,top=17mm,bottom=18mm,left=18mm,right=18mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{lmodern}
+\RequirePackage{tabularx,booktabs,longtable,array}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr,lastpage}
+\RequirePackage{needspace}
+\RequirePackage{tikz}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{siunitx}
+\RequirePackage{hyperref}
+
+\setmainfont{TeX Gyre Termes}
+\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolHei-Regular]
+\setCJKsansfont{FandolHei-Regular}
+
+\definecolor{HandoutBlue}{HTML}{244A6B}
+\definecolor{HandoutLightBlue}{HTML}{EAF2F7}
+\definecolor{HandoutGray}{HTML}{F3F4F6}
+\definecolor{HandoutGreen}{HTML}{276E5A}
+\definecolor{HandoutOrange}{HTML}{B85C20}
+\definecolor{HandoutRule}{HTML}{6B7280}
+
+\hypersetup{hidelinks}
+\sisetup{detect-all,per-mode=symbol}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.18}
+\setlist[itemize]{leftmargin=2em,itemsep=4pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=4pt,topsep=4pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\ctexset{
+  section={format=\fontsize{15pt}{20pt}\selectfont\bfseries\color{HandoutBlue},beforeskip=12pt,afterskip=8pt},
+  subsection={format=\fontsize{12pt}{17pt}\selectfont\bfseries\color{HandoutBlue},beforeskip=12pt,afterskip=8pt},
+  subsubsection={format=\fontsize{11pt}{15pt}\selectfont\bfseries\color{HandoutGreen},beforeskip=8pt,afterskip=4pt}
+}
+
+\newcommand{\HandoutSubject}{}
+\newcommand{\HandoutShortTitle}{}
+\newcommand{\HandoutEdition}{v1.0}
+\newcommand{\HandoutRole}{学生版}
+\newcommand{\SetHandoutHeader}[4]{%
+  \renewcommand{\HandoutSubject}{#1}%
+  \renewcommand{\HandoutShortTitle}{#2}%
+  \renewcommand{\HandoutRole}{#3}%
+  \renewcommand{\HandoutEdition}{#4}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \HandoutSubject\enspace{}｜\enspace{}\HandoutShortTitle}
+\rhead{\small \HandoutRole\enspace{}｜\enspace{}第 \thepage 页 / 共 \pageref{LastPage} 页}
+\cfoot{\footnotesize \HandoutEdition}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newtcolorbox{knowledgebox}[1][]{
+  enhanced,breakable,colback=HandoutLightBlue,colframe=HandoutBlue,
+  boxrule=0.7pt,arc=1mm,left=8pt,right=8pt,top=7pt,bottom=7pt,
+  title=#1,fonttitle=\bfseries
+}
+\newtcolorbox{summarybox}[1][]{
+  enhanced,breakable,colback=HandoutGray,colframe=HandoutRule,
+  boxrule=0.5pt,arc=1mm,left=8pt,right=8pt,top=7pt,bottom=7pt,
+  title=#1,fonttitle=\bfseries
+}
+\newtcolorbox{teacherbox}[1][]{
+  enhanced,breakable,colback=white,colframe=HandoutGreen,
+  boxrule=0.7pt,arc=1mm,left=8pt,right=8pt,top=7pt,bottom=7pt,
+  title=#1,title after break={#1（续）},fonttitle=\bfseries
+}
+
+\newcommand{\qid}[1]{\textcolor{HandoutBlue}{\textbf{[#1]}}}
+\newcommand{\difficulty}[1]{\textcolor{HandoutOrange}{\textbf{难度 #1/5}}}
+\newcommand{\tierA}{\textcolor{HandoutGreen}{\textbf{A｜必做}}}
+\newcommand{\tierB}{\textcolor{HandoutBlue}{\textbf{B｜巩固}}}
+\newcommand{\tierC}{\textcolor{HandoutOrange}{\textbf{C｜选做}}}
+
+\newcommand{\answerbox}[1]{%
+  \par\smallskip
+  \begin{tcolorbox}[height=#1,colback=white,colframe=HandoutRule,boxrule=0.45pt,
+    arc=0.8mm,left=7pt,right=7pt,top=5pt,bottom=5pt,title=答题区,
+    coltitle=HandoutRule,fonttitle=\small\bfseries]
+  \end{tcolorbox}
+}
+\newcommand{\AnswerShort}{\answerbox{12mm}}
+\newcommand{\AnswerReason}{\answerbox{24mm}}
+\newcommand{\AnswerRoutine}{\answerbox{42mm}}
+\newcommand{\AnswerMulti}{\answerbox{62mm}}
+\newcommand{\AnswerProof}{\answerbox{82mm}}
+
+\newcommand{\NeedSection}{\Needspace{36mm}}
+\newcommand{\NeedModule}{\Needspace{70mm}}
+\newcommand{\NeedExample}{\Needspace{55mm}}
+\newcommand{\NeedQuestion}[1]{\Needspace{#1}}
+\newcommand{\NewMajorSection}[1]{\clearpage\NeedSection\section*{#1}}
+\newcommand{\StartModule}[1]{\NeedModule\subsection*{#1}}
+
+\newenvironment{questionblock}[1]{%
+  \NeedQuestion{#1}\begin{minipage}{\textwidth}
+}{%
+  \end{minipage}\par\medskip
+}
+
+\newcommand{\LessonTitle}[2]{%
+  \begin{center}
+    {\fontsize{19pt}{24pt}\selectfont\bfseries 第 #1 课时｜\HandoutSubject｜#2}\\[8pt]
+    {\color{HandoutRule}\HandoutRole\quad 姓名：\hspace{28mm}\quad 日期：\hspace{24mm}}
+  \end{center}
+  \vspace{4pt}
+}
+
+\newcommand{\StudentMeta}[4]{%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{24mm}X@{}}
+  \toprule
+  建议课时 & #1 \\
+  教材定位 & #2 \\
+  前置知识 & #3 \\
+  本课覆盖 & #4 \\
+  \bottomrule
+  \end{tabularx}
+}
+
+\newcommand{\TeacherMeta}[3]{%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{24mm}X@{}}
+  \toprule
+  建议课时 & #1 \\
+  教材定位 & #2 \\
+  配套说明 & #3 \\
+  \bottomrule
+  \end{tabularx}
+}
+
+\newcommand{\BeginMasteryTable}{%
+  \begingroup\scriptsize\renewcommand{\arraystretch}{1.18}
+  \begin{longtable}{@{}p{13mm}p{42mm}p{22mm}p{24mm}p{55mm}@{}}
+  \toprule
+  编号 & 知识点或题目 & 类型 & 掌握度(0--5) & 错因及下次复习动作 \\
+  \midrule
+  \endfirsthead
+  \toprule
+  编号 & 知识点或题目 & 类型 & 掌握度(0--5) & 错因及下次复习动作 \\
+  \midrule
+  \endhead
+}
+\newcommand{\EndMasteryTable}{%
+  \bottomrule
+  \end{longtable}\endgroup
+}
